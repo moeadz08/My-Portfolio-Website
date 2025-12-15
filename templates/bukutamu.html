@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BukuTamu | App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bukutamu.css') }}" />
+</head>
+
+<body>
+    <div class="content">
+        <div class="bukutamu-card">
+            <h1>Buku Tamu</h1>
+            <hr>
+            <form action="/bukutamu" method="POST" id="bukutamu">
+                <label for="email-user">Email:</label> <input type="email" id="email-user" name="email_post" /> <br /><br />
+
+                <label for="pesan-user">Pesan:</label>
+
+                <textarea id="pesan-user" name="pesan_post" rows="2"></textarea> <br /><br />
+
+                <button type="submit" class="btn">Kirim</button>
+                <p id="form-status"></p>
+            </form>
+            {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %} {% endif %} {% endwith %}
+        </div>
+
+        <div class="article">
+            <h2>Data Anda</h2>
+            {% if daftar_pesan %} {% for entri in daftar_pesan %}
+            <div class="daftar_pesans">
+                <p><strong>Email: </strong> {{ entri.Email }}</p>
+                <p><strong>Pesan: </strong> {{ entri.Pesan }}</p>
+            </div>
+            {% endfor %} {% else %}
+            <p>Masih Kosong!</p>
+            {% endif %} </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/bukutamu.js') }}"></script>
+</body>
+
+</html>
